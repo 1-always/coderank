@@ -1,0 +1,57 @@
+server:
+  port: 8080
+  error:
+    include-message: never
+    include-stacktrace: never
+  tomcat:
+    max-http-form-post-size: 1MB
+
+spring:
+  application:
+    name: coderank
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/coderank}
+    username: ${DB_USER:coderank}
+    password: ${DB_PASSWORD:coderank}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+  jackson:
+    default-property-inclusion: non_null
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+security:
+  jwt:
+    secret: ${JWT_SECRET:coderank-development-secret-key-change-this-before-production}
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:120}
+  rate-limit:
+    capacity: ${RATE_LIMIT_CAPACITY:20}
+    refill-tokens: ${RATE_LIMIT_REFILL_TOKENS:20}
+    refill-duration-seconds: ${RATE_LIMIT_REFILL_SECONDS:60}
+
+execution:
+  timeout-seconds: ${EXECUTION_TIMEOUT_SECONDS:5}
+  max-timeout-seconds: ${EXECUTION_MAX_TIMEOUT_SECONDS:15}
+  max-source-bytes: ${EXECUTION_MAX_SOURCE_BYTES:65535}
+  max-stdin-bytes: ${EXECUTION_MAX_STDIN_BYTES:8192}
+  max-output-bytes: ${EXECUTION_MAX_OUTPUT_BYTES:32768}
+  max-concurrent-jobs: ${EXECUTION_MAX_CONCURRENT_JOBS:4}
+  queue-capacity: ${EXECUTION_QUEUE_CAPACITY:32}
+  temp-root: ${EXECUTION_TEMP_ROOT:}
+  sandbox:
+    memory: ${SANDBOX_MEMORY:128m}
+    cpus: ${SANDBOX_CPUS:0.5}
+    pids-limit: ${SANDBOX_PIDS_LIMIT:64}
+    python-image: ${SANDBOX_PYTHON_IMAGE:coderank/python:latest}
+    java-image: ${SANDBOX_JAVA_IMAGE:coderank/java:latest}
+    javascript-image: ${SANDBOX_JAVASCRIPT_IMAGE:coderank/javascript:latest}
+    cpp-image: ${SANDBOX_CPP_IMAGE:coderank/cpp:latest}

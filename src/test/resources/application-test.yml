@@ -1,0 +1,35 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:coderank;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+security:
+  jwt:
+    secret: coderank-test-secret-key-with-enough-length-for-hmac
+    expiration-minutes: 30
+  rate-limit:
+    capacity: 100
+    refill-tokens: 100
+    refill-duration-seconds: 60
+
+execution:
+  timeout-seconds: 1
+  max-timeout-seconds: 2
+  max-source-bytes: 65535
+  max-stdin-bytes: 8192
+  max-output-bytes: 32768
+  max-concurrent-jobs: 2
+  queue-capacity: 4
+  temp-root:
+  sandbox:
+    memory: 64m
+    cpus: 0.25
+    pids-limit: 32
+    python-image: coderank/python:latest
+    java-image: coderank/java:latest
+    javascript-image: coderank/javascript:latest
+    cpp-image: coderank/cpp:latest
