@@ -1,0 +1,40 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: coderank-postgres
+    environment:
+      POSTGRES_DB: coderank
+      POSTGRES_USER: coderank
+      POSTGRES_PASSWORD: coderank
+    ports:
+      - "5432:5432"
+    volumes:
+      - coderank-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U coderank -d coderank"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  sandbox-python:
+    image: coderank/python:latest
+    build:
+      context: ./docker/python
+
+  sandbox-java:
+    image: coderank/java:latest
+    build:
+      context: ./docker/java
+
+  sandbox-javascript:
+    image: coderank/javascript:latest
+    build:
+      context: ./docker/javascript
+
+  sandbox-cpp:
+    image: coderank/cpp:latest
+    build:
+      context: ./docker/cpp
+
+volumes:
+  coderank-postgres-data:
